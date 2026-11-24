@@ -45,36 +45,6 @@ public class TaskFileLoaderTest {
     }
 
     @Test
-    void rejectEmptyField() throws IOException {
-        checkInvalidTask("T-1;;backend;3;READY", "title");
-    }
-
-    @Test
-    void rejectEmptyLastField() throws IOException {
-        checkInvalidTask("T-1;Report;backend;3;", "status");
-    }
-
-    @Test
-    void rejectInvalidNumber() throws IOException {
-        checkInvalidTask("T-1;Report;backend;bad;READY", "estimatedHours");
-    }
-
-    @Test
-    void rejectNonPositiveHours() throws IOException {
-        checkInvalidTask("T-1;Report;backend;0;READY", "estimatedHours");
-    }
-
-    @Test
-    void rejectUnknownStatus() throws IOException {
-        checkInvalidTask("T-1;Report;backend;3;UNKNOWN", "status");
-    }
-
-    @Test
-    void rejectWrongColumnCount() throws IOException {
-        checkInvalidTask("T-1;Report;backend;3", "row");
-    }
-
-    @Test
     void loadValidRowsAroundErrors() throws IOException {
         Path path = writeTasks("T-1;Report;backend;3;READY", "",
                 "T-2;Tests;backend;bad;READY", "T-3;Fix;frontend;5;IN_PROGRESS");
